@@ -1,0 +1,6 @@
+services:
+  cronatlas:
+    build: .
+    ports:
+      - "8110:8110"
+    restart: unless-stopped

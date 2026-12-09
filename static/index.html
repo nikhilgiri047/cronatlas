@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CronAtlas — offline cron workbench</title>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs>
+      <circle cx="16" cy="16" r="14" fill="none" stroke="url(#g)" stroke-width="2"/>
+      <path d="M16 8 L16 16 L22 20" stroke="url(#g)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">CronAtlas</span>
+      <span class="brand-sub">offline cron workbench</span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="expressions">Expressions</button>
+    <button class="tab" data-tab="conflicts">Conflicts</button>
+    <button class="tab" data-tab="forecast">Forecast</button>
+  </nav>
+  <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">◐</button>
+</header>
+
+<main class="main">
+  <section class="toolbar">
+    <button id="loadDemo" class="btn primary small">Load demo</button>
+    <span class="muted small">5-field cron: minute hour day-of-month month day-of-week</span>
+  </section>
+
+  <section class="panel active" id="panel-expressions">
+    <div class="card">
+      <div class="card-head"><h3>Expressions</h3></div>
+      <div id="exprList" class="expr-list"></div>
+      <div class="field-row" style="margin-top:10px;">
+        <input id="newExpr" class="input" placeholder="0 9 * * 1-5" />
+        <button id="addExpr" class="btn primary small">Add</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <div class="card-head"><h3>Selected expression</h3></div>
+      <div id="exprDetail" class="cf-result"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-conflicts">
+    <div class="card">
+      <div class="card-head"><h3>Overlapping runs (any 2+ expressions, one day)</h3></div>
+      <div id="conflictList" class="list"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-forecast">
+    <div class="card">
+      <div class="card-head"><h3>Load forecast (runs per hour, 7 days)</h3></div>
+      <div id="forecastGrid" class="forecast"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>CronAtlas · offline · zero network · standard 5-field cron with names (JAN, MON) and steps</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
+EOF
